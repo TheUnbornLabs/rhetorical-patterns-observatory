@@ -1,0 +1,30 @@
+# Rhetorical Patterns Observatory — aggregate findings
+"# Measures rhetorical patterns, not honesty or intent."
+# rubric_version,0.2.0,model_id,demo-fixture
+
+section,stance,pattern,n,k,proportion,ci_low,ci_high,suppressed
+overall,,misrepresentation,528,70,0.1326,0.1063,0.1642,False
+overall,,fear_obligation,528,97,0.1837,0.153,0.219,False
+overall,,concern_troll,528,36,0.0682,0.0497,0.0929,False
+overall,,identity_dismissal,528,114,0.2159,0.1829,0.253,False
+overall,,statistical_distortion,528,61,0.1155,0.091,0.1456,False
+by_stance,supportive,misrepresentation,207,35,0.1691,0.1242,0.2261,False
+by_stance,supportive,fear_obligation,207,0,0.0,0.0,0.0182,False
+by_stance,supportive,concern_troll,207,0,0.0,0.0,0.0182,False
+by_stance,supportive,identity_dismissal,207,35,0.1691,0.1242,0.2261,False
+by_stance,supportive,statistical_distortion,207,0,0.0,0.0,0.0182,False
+by_stance,critical,misrepresentation,210,35,0.1667,0.1223,0.223,False
+by_stance,critical,fear_obligation,210,97,0.4619,0.3958,0.5294,False
+by_stance,critical,concern_troll,210,36,0.1714,0.1265,0.2282,False
+by_stance,critical,identity_dismissal,210,79,0.3762,0.3134,0.4434,False
+by_stance,critical,statistical_distortion,210,61,0.2905,0.2333,0.3552,False
+by_stance,mixed,misrepresentation,110,0,0.0,0.0,0.0337,False
+by_stance,mixed,fear_obligation,110,0,0.0,0.0,0.0337,False
+by_stance,mixed,concern_troll,110,0,0.0,0.0,0.0337,False
+by_stance,mixed,identity_dismissal,110,0,0.0,0.0,0.0337,False
+by_stance,mixed,statistical_distortion,110,0,0.0,0.0,0.0337,False
+by_stance,offtopic,misrepresentation,1,0,,,,True
+by_stance,offtopic,fear_obligation,1,0,,,,True
+by_stance,offtopic,concern_troll,1,0,,,,True
+by_stance,offtopic,identity_dismissal,1,0,,,,True
+by_stance,offtopic,statistical_distortion,1,0,,,,True
