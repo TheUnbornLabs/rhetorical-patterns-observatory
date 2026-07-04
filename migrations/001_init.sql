@@ -86,6 +86,10 @@ CREATE TABLE IF NOT EXISTS annotations (
     stance          TEXT NOT NULL,        -- 'supportive' | 'critical' | 'mixed' | 'offtopic'
     stance_just     TEXT,
     stance_conf     REAL,
+    -- target disentangles antinatalism vs. childfree-choice (rubric v0.2.0),
+    -- so a critical stance toward antinatalist philosophy is not misread as
+    -- hostility to childfree people. 'na' for offtopic/untargeted items.
+    stance_target   TEXT,                 -- 'antinatalism' | 'childfree_choice' | 'both' | 'na'
 
     annotated_at    INTEGER NOT NULL,
     PRIMARY KEY (item_id, rubric_version, model_id),

@@ -28,10 +28,14 @@ This repository is being built in the order the maintainer specified, with a
   default**).
 - Layer-1 deterministic features (`analysis/features.py`) — descriptive stats +
   a triage score; **does not** classify the five patterns.
-- **`rubric/RUBRIC.md` + `rubric/rubric.json`** — the heart of the project,
-  with verified literature citations for every pattern and for stance.
+- **`rubric/RUBRIC.md` + `rubric/rubric.json` (v0.2.0)** — the heart of the
+  project, with verified literature citations for every pattern and for stance.
+  v0.2.0 incorporates maintainer review: multi-label independence rule,
+  `offtopic` short-circuit, uncalibrated-confidence note, a parentless-unit
+  rule for the relational patterns, a `target` sub-field separating
+  antinatalism from childfree choice, and tightened per-pattern criteria.
 
-**➡️ Awaiting maintainer approval of [`rubric/RUBRIC.md`](rubric/RUBRIC.md).**
+**➡️ Awaiting maintainer approval of [`rubric/RUBRIC.md`](rubric/RUBRIC.md) (v0.2.0).**
 
 **Not yet built (resume after sign-off):** Layer-2 LLM annotation + validation
 export, aggregation with statistical-reporting rules, the static site, the test

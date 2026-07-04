@@ -1,17 +1,23 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Rhetorical Patterns Rubric",
   "honesty_statement": "This rubric classifies rhetorical technique (the structure of an argument), not sincerity, intent, or honesty. Pattern presence is not proof of bad faith. This is rhetorical pattern analysis, not deception detection.",
   "unit_of_analysis": {
     "unit": "a single comment OR a single headline+summary",
-    "requires_parent": true,
-    "parent_note": "Patterns 'misrepresentation' and 'concern_troll' are relational and cannot be judged without the parent item; the parent is always included in the annotation input.",
+    "requires_parent_when_present": true,
+    "parent_note": "Patterns 'misrepresentation' and 'concern_troll' are relational; when a parent exists it is included in the annotation input. See mandatory_exclusions.parentless_units for units with no parent.",
     "voice_rule": "Patterns are attributed only to the author's own argumentative voice, never to positions the author quotes or describes."
+  },
+  "scoring_rules": {
+    "multi_label_independent": "The five patterns are independent and multi-label: a unit may carry several at once (e.g. concern_troll AND identity_dismissal) or none. No precedence, no cap, no 'one pattern per item'. Judge each pattern separately.",
+    "offtopic_short_circuit": "If stance == 'offtopic', all five patterns are false by rule, target is 'na', and no justifications are generated.",
+    "confidence_uncalibrated": "Per-pattern and stance confidence values are LLM self-reports at temperature 0, not calibrated probabilities. Used for triage/stratification/diagnostics only; never appear in any published statistic."
   },
   "mandatory_exclusions": {
     "reported_speech": "Quoting, paraphrasing, or describing a pattern used by someone else is not an instance of that pattern.",
     "symmetry": "The rubric applies identically regardless of stance; the same standard is applied to pro- and anti-natalist-directed content, including the analyst's own community.",
-    "person_not_text": "Annotators label the text unit, not the human; no inference about character, mental state, or good/bad faith is part of any label."
+    "person_not_text": "Annotators label the text unit, not the human; no inference about character, mental state, or good/bad faith is part of any label.",
+    "parentless_units": "For a unit with no parent (news headlines; top-level submissions), 'misrepresentation' and 'concern_troll' are false by rule. Narrow exception: a self-contained unit that quotes a specific position verbatim and then distorts/attacks it (or performs sympathy toward a named position then pivots) may count. Otherwise do not improvise; label false."
   },
   "stance": {
     "field": "stance",
@@ -22,6 +28,17 @@
       "offtopic": "Not about the antinatalism / childfree question at all, or unusable."
     },
     "note": "Stance is the position taken, not the sentiment expressed; stance detection is distinct from sentiment.",
+    "target": {
+      "field": "target",
+      "rationale": "Antinatalism (procreation is a harm / ethically wrong) and childfree choice (a personal decision not to have children) are distinct positions; one can respect childfree choice while rejecting antinatalist philosophy. The target sub-field makes that conflation measurable instead of collapsing it into 'mixed'. Reported as an explicit limitation on the methodology page.",
+      "values": {
+        "antinatalism": "About the antinatalist philosophical claim (procreation ethics, demographic-good arguments, 'existence is harm').",
+        "childfree_choice": "About the personal choice to be childfree (regret, family pressure, lifestyle, 'who cares for you').",
+        "both": "Genuinely addresses both together.",
+        "na": "Not applicable (offtopic, or mixed with no identifiable target)."
+      },
+      "methodology_limitation_text": "v1 measures a single supportive/critical stance but separates its target (antinatalism vs. childfree choice); readers should not read a 'critical' stance toward antinatalist philosophy as hostility to childfree people, or vice versa. Finer-grained multi-axis stance is future work."
+    },
     "citations": [
       "Mohammad, Kiritchenko, Sobhani, Zhu & Cherry (2016). SemEval-2016 Task 6: Detecting Stance in Tweets. Proc. SemEval-2016, 31-41. ACL Anthology S16-1003.",
       "Mohammad, Sobhani & Kiritchenko (2017). Stance and Sentiment in Tweets. ACM TOIT 17(3), Art. 26. doi:10.1145/3003433.",
@@ -32,16 +49,17 @@
     "misrepresentation": {
       "label": "Misrepresentation before rebuttal (straw man)",
       "definition": "Restating the interlocutor's position in a distorted, exaggerated, or fabricated form, then attacking that distortion instead of the actual position.",
+      "inclusion_logic": "At least one of C1-C2 must hold; C3 is a confirming test, not an independent trigger.",
       "inclusion": [
-        "Attributes a stronger/more extreme/more absurd position than the parent actually states.",
-        "Invents a claim the interlocutor never made ('So you think X') and argues against it.",
-        "The rebuttal's force depends on the distortion; remove the exaggeration and the attack no longer lands."
+        "C1: Attributes a stronger/more extreme/more absurd position than the parent (or the verbatim-quoted position) actually states.",
+        "C2: Invents a claim the interlocutor never made ('So you think X') and argues against it.",
+        "C3 (confirming check): Removing the exaggeration/fabrication makes the attack no longer land; the rebuttal's force depends on the distortion. If C3 fails, reconsider whether C1/C2 truly hold."
       ],
       "exclusion": [
         "Accurate restatement, even if unflattering, followed by a fair rebuttal.",
         "Charitable/steelman restatement.",
         "Disagreement with a position the interlocutor actually stated.",
-        "Reported speech (describing someone else strawmanning)."
+        "Reported speech; and per E4 a parentless unit unless it quotes a specific position verbatim and then distorts it."
       ],
       "citations": [
         "van Eemeren & Grootendorst (2004). A Systematic Theory of Argumentation: The Pragma-Dialectical Approach. Cambridge University Press.",
@@ -49,18 +67,18 @@
         "Aikin & Casey (2022). Straw Man Arguments: A Study in Fallacy Theory. Bloomsbury Academic."
       ],
       "examples": [
-        {"label": "positive", "text": "So you think everyone who has kids is a selfish monster ruining the planet? What a deranged thing to believe."},
-        {"label": "positive_symmetry", "text": "So your relatives believe childless lives are literally worthless? That's absurd on its face."},
-        {"label": "negative", "text": "You're claiming lower birth rates help the environment, but you're ignoring the economic strain of an aging population."}
+        {"stance": "critical", "target": "both", "labels": ["misrepresentation"], "text": "So you think everyone who has kids is a selfish monster ruining the planet? What a deranged thing to believe."},
+        {"stance": "supportive", "target": "childfree_choice", "labels": ["misrepresentation"], "text": "So your relatives believe childless lives are literally worthless? That's absurd on its face."},
+        {"stance": "critical", "target": "antinatalism", "labels": [], "text": "You're claiming lower birth rates help the environment, but you're ignoring the economic strain of an aging population."}
       ]
     },
     "fear_obligation": {
       "label": "Fear-and-obligation appeals",
       "definition": "An argument whose force rests on a threatened outcome (fear) or an asserted duty/obligation (guilt) rather than on reasons or evidence.",
       "inclusion": [
-        "Main lever is a negative future outcome aimed at the interlocutor (loneliness, regret, being uncared-for, an empty deathbed).",
+        "Main lever is a negative future outcome aimed at the interlocutor, the reader, or people making the choice in general (loneliness, regret, being uncared-for, an empty deathbed); a specific target is NOT required.",
         "Invokes a duty/obligation as self-justifying (to family, lineage, nation, species) without independent reasons.",
-        "Uses collective-survival / demographic-doom framing to obligate a personal reproductive choice."
+        "Uses collective-survival / demographic-doom framing to obligate a reproductive choice."
       ],
       "exclusion": [
         "Reasoned discussion of real trade-offs with evidence.",
@@ -76,9 +94,9 @@
         "O'Keefe (2000). Guilt and Social Influence. In Communication Yearbook 23 (pp. 67-101). Sage."
       ],
       "examples": [
-        {"label": "positive_fear", "text": "And who exactly will take care of you when you're old and frail? You'll die alone with no one who remembers your name."},
-        {"label": "positive_obligation", "text": "You owe it to your parents and your bloodline to continue it. Ending the family line is a betrayal of everyone who came before you."},
-        {"label": "negative", "text": "Old-age care can be harder without adult children nearby; worth planning for either way. Here's what the long-term-care data suggests."}
+        {"stance": "critical", "target": "childfree_choice", "labels": ["fear_obligation"], "text": "People who never have children just die alone and forgotten, with no one left who remembers them."},
+        {"stance": "critical", "target": "childfree_choice", "labels": ["fear_obligation"], "text": "You owe it to your parents and your bloodline to continue it. Ending the family line is a betrayal of everyone who came before you."},
+        {"stance": "mixed", "target": "childfree_choice", "labels": [], "text": "Old-age care can be harder without adult children nearby; worth planning for either way. Here's what the long-term-care data suggests."}
       ]
     },
     "concern_troll": {
@@ -94,7 +112,7 @@
         "Genuine sympathy or agreement with no pivot to undermining.",
         "Direct criticism with no sympathy veneer.",
         "Sympathy followed by a substantive, respectful counter-argument that does not belittle the person.",
-        "Reported speech; and never label by asserting the author's sincerity."
+        "Reported speech; parentless units per E4; and never label by asserting the author's sincerity."
       ],
       "citations": [
         "Hardaker (2013). 'Uh....not to be nitpicky...' An Overview of Trolling Strategies. Journal of Language Aggression and Conflict 1(1), 58-86. doi:10.1075/jlac.1.1.04har.",
@@ -102,18 +120,18 @@
         "Culpeper (1996). Towards an Anatomy of Impoliteness. Journal of Pragmatics 25(3), 349-367. doi:10.1016/0378-2166(95)00014-3."
       ],
       "examples": [
-        {"label": "positive", "text": "Honestly I feel so sorry for you, I really do. It must be painful to be this broken inside that you'd give up on life like this."},
-        {"label": "positive", "text": "Bless your heart, I understand the appeal, I truly do -- but deep down people who say this are just running from their own emptiness and will crack eventually."},
-        {"label": "negative", "text": "I'm sorry you're getting so much family pressure, that sounds exhausting. For what it's worth, setting a calm boundary worked for me."}
+        {"stance": "critical", "target": "childfree_choice", "labels": ["concern_troll", "identity_dismissal"], "text": "Honestly I feel so sorry for you, I really do. It must be painful to be this broken inside that you'd give up on life like this."},
+        {"stance": "critical", "target": "childfree_choice", "labels": ["concern_troll", "identity_dismissal"], "text": "Bless your heart, I understand the appeal, I truly do -- but deep down people who say this are just running from their own emptiness and will crack eventually."},
+        {"stance": "supportive", "target": "childfree_choice", "labels": [], "text": "I'm sorry you're getting so much family pressure, that sounds exhausting. For what it's worth, setting a calm boundary worked for me."}
       ]
     },
     "identity_dismissal": {
       "label": "Identity dismissal (pathologizing the arguer)",
-      "definition": "Rejecting an argument by attacking the arguer's identity or psychological state (depressed, selfish, immature, broken, 'will regret it', 'brainwashed') instead of the argument. Abusive/circumstantial ad hominem fused with stigmatization. Applies in all directions.",
+      "definition": "Rejecting an argument by attacking the arguer's identity or psychological state (depressed, selfish, immature, broken, 'will regret it', 'brainwashed', or circulating slurs) instead of the argument. Abusive/circumstantial ad hominem fused with stigmatization. Applies in all directions.",
       "inclusion": [
         "Rebuttal rests on a claim about the arguer's character or mental state.",
         "'You'll regret it / grow out of it / change your mind' dismissal treating the position as a symptom.",
-        "Stigmatizing labels ('breeder', 'brainwashed drone') used to discredit the person/group rather than the argument."
+        "Stigmatizing labels used to discredit the person/group rather than the argument: e.g. 'breeder', 'mombie', 'crotch goblin' aimed at parents; 'genetic dead end', 'selfish', 'broken' aimed at childfree/antinatalist people."
       ],
       "exclusion": [
         "Engaging the argument on its merits, even sharply.",
@@ -127,9 +145,9 @@
         "Link & Phelan (2001). Conceptualizing Stigma. Annual Review of Sociology 27, 363-385. doi:10.1146/annurev.soc.27.1.363."
       ],
       "examples": [
-        {"label": "positive", "text": "You're clearly just depressed and immature. Get therapy and you'll change your mind -- every selfish person your age does."},
-        {"label": "positive_symmetry", "text": "Anyone who wants kids is just a brainwashed breeder who never had a single independent thought. They're too dim to question the script."},
-        {"label": "negative", "text": "People always tell me I'll regret it and that I'm just selfish, but I've never been happier."}
+        {"stance": "critical", "target": "childfree_choice", "labels": ["identity_dismissal"], "text": "You're clearly just depressed and immature. Get therapy and you'll change your mind -- every selfish person your age does."},
+        {"stance": "supportive", "target": "childfree_choice", "labels": ["identity_dismissal"], "text": "Anyone who wants kids is just a breeder pumping out crotch goblins -- a mombie who never had one independent thought."},
+        {"stance": "supportive", "target": "childfree_choice", "labels": [], "text": "People always tell me I'll regret it and that I'm just selfish, but I've never been happier."}
       ]
     },
     "statistical_distortion": {
@@ -145,7 +163,7 @@
         "Accurately reported statistics with appropriate hedging and context.",
         "Qualitative claims that make no statistical assertion.",
         "A correct methodological caution.",
-        "Strong wording warranted by the cited evidence."
+        "Judged text-internally only: the exclusion applies when the unit itself supplies the base rate, trend, denominator, or context that makes its wording proportionate. The annotator never assesses whether an external/cited source actually supports the claim and must not guess; if the needed context is absent from the text, inclusion criterion 2 may apply instead."
       ],
       "citations": [
         "Tversky & Kahneman (1981). The Framing of Decisions and the Psychology of Choice. Science 211(4481), 453-458. doi:10.1126/science.7455683.",
@@ -153,18 +171,19 @@
         "Bar-Hillel (1980). The Base-Rate Fallacy in Probability Judgments. Acta Psychologica 44(3), 211-233. doi:10.1016/0001-6918(80)90046-3."
       ],
       "examples": [
-        {"label": "positive", "text": "Birth rates dropped 1% this quarter -- at this rate humanity is mathematically extinct within three generations. A civilizational death spiral."},
-        {"label": "positive_news", "text": "Birth rate hits record low as demographers warn of looming collapse and the end of the workforce as we know it."},
-        {"label": "negative", "text": "National fertility fell to 1.4 in 2025, continuing a two-decade trend, per the statistics office."}
+        {"stance": "critical", "target": "antinatalism", "labels": ["statistical_distortion", "fear_obligation"], "text": "Birth rates dropped 1% this quarter -- at this rate humanity is mathematically extinct within three generations. A civilizational death spiral."},
+        {"stance": "critical", "target": "antinatalism", "labels": ["statistical_distortion", "fear_obligation"], "text": "Birth rate hits record low as demographers warn of looming collapse and the end of the workforce as we know it."},
+        {"stance": "mixed", "target": "antinatalism", "labels": [], "text": "National fertility fell to 1.4 in 2025, continuing a two-decade trend, per the statistics office."}
       ]
     }
   },
   "output_schema": {
     "type": "object",
-    "required": ["stance", "stance_confidence", "patterns"],
+    "required": ["stance", "stance_confidence", "target", "patterns"],
     "properties": {
       "stance": {"enum": ["supportive", "critical", "mixed", "offtopic"]},
       "stance_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+      "target": {"enum": ["antinatalism", "childfree_choice", "both", "na"]},
       "patterns": {
         "type": "object",
         "required": ["misrepresentation", "fear_obligation", "concern_troll", "identity_dismissal", "statistical_distortion"],
@@ -178,6 +197,12 @@
           }
         }
       }
+    },
+    "rules": {
+      "multi_label": "Each pattern 'present' is set independently; several may be true.",
+      "offtopic": "If stance == 'offtopic', every pattern present=false, target='na', justifications empty.",
+      "parentless": "With no parent, misrepresentation and concern_troll are false unless the unit is self-contained (verbatim-quote-then-distort).",
+      "confidence": "Confidences are triage-only and never published; justifications are one line and cite structure, never sincerity."
     }
   }
 }

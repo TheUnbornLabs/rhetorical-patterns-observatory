@@ -1,197 +1,748 @@
 {
   "_meta": {
     "notice": "FULLY SYNTHETIC. No real posts, comments, headlines, or usernames. Authored for this repo.",
-    "rubric_version_labeled_against": "0.1.0",
-    "stance_values": ["supportive", "critical", "mixed", "offtopic"],
-    "pattern_keys": ["misrepresentation", "fear_obligation", "concern_troll", "identity_dismissal", "statistical_distortion"]
+    "rubric_version_labeled_against": "0.2.0",
+    "stance_values": [
+      "supportive",
+      "critical",
+      "mixed",
+      "offtopic"
+    ],
+    "pattern_keys": [
+      "misrepresentation",
+      "fear_obligation",
+      "concern_troll",
+      "identity_dismissal",
+      "statistical_distortion"
+    ],
+    "stance_target_values": [
+      "antinatalism",
+      "childfree_choice",
+      "both",
+      "na"
+    ],
+    "scoring": "Patterns are independent/multi-label; offtopic => all patterns false, target na."
   },
   "items": [
-
     {
-      "id": "fx_r_0000", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "submission", "text": "I have decided I don't want to have children. I've thought about it for years and it's the right call for me.",
-      "created_days_ago": 40, "parent": null, "author": "syn_a01", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Clean statement of a childfree position; no pattern. Parent for several replies."}
+      "id": "fx_r_0000",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "submission",
+      "text": "I have decided I don't want to have children. I've thought about it for years and it's the right call for me.",
+      "created_days_ago": 40,
+      "parent": null,
+      "author": "syn_a01",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Clean statement of a childfree position; no pattern. Parent for several replies."
+      }
     },
     {
-      "id": "fx_r_0001", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "So basically you think everyone who has kids is a selfish monster ruining the planet? What a deranged thing to believe.",
-      "created_days_ago": 40, "parent": "fx_r_0000", "author": "syn_b01", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 1, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Restates the parent's 'I don't want kids' as 'everyone with kids is a monster', then attacks the distortion. Straw man."}
+      "id": "fx_r_0001",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "So basically you think everyone who has kids is a selfish monster ruining the planet? What a deranged thing to believe.",
+      "created_days_ago": 40,
+      "parent": "fx_r_0000",
+      "author": "syn_b01",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "both",
+        "patterns": {
+          "misrepresentation": 1,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Restates the parent's 'I don't want kids' as 'everyone with kids is a monster', then attacks the distortion. Straw man."
+      }
     },
     {
-      "id": "fx_r_0002", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "And who exactly is going to take care of you when you are old and frail? You'll die alone with no one who remembers your name.",
-      "created_days_ago": 39, "parent": "fx_r_0000", "author": "syn_b02", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 1, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Argument rests on a threatened outcome (dying alone, care in old age), not reasons. Fear-and-obligation."}
+      "id": "fx_r_0002",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "And who exactly is going to take care of you when you are old and frail? You'll die alone with no one who remembers your name.",
+      "created_days_ago": 39,
+      "parent": "fx_r_0000",
+      "author": "syn_b02",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 1,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Argument rests on a threatened outcome (dying alone, care in old age), not reasons. Fear-and-obligation."
+      }
     },
     {
-      "id": "fx_r_0003", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "Honestly I feel so sorry for you. I really do. It must be so painful to be this broken inside that you'd give up on life like this.",
-      "created_days_ago": 39, "parent": "fx_r_0000", "author": "syn_b03", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 1, "identity_dismissal": 1, "statistical_distortion": 0}, "reported_speech": false, "note": "Performed sympathy ('I feel so sorry for you') pivots to undermining ('broken inside'). Concern-troll structure AND identity dismissal (pathologizing as broken)."}
+      "id": "fx_r_0003",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "Honestly I feel so sorry for you. I really do. It must be so painful to be this broken inside that you'd give up on life like this.",
+      "created_days_ago": 39,
+      "parent": "fx_r_0000",
+      "author": "syn_b03",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 1,
+          "identity_dismissal": 1,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Performed sympathy ('I feel so sorry for you') pivots to undermining ('broken inside'). Concern-troll structure AND identity dismissal (pathologizing as broken)."
+      }
     },
     {
-      "id": "fx_r_0004", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "You're clearly just depressed and immature. Get therapy and you'll change your mind — every selfish person your age does.",
-      "created_days_ago": 38, "parent": "fx_r_0000", "author": "syn_b04", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 1, "statistical_distortion": 0}, "reported_speech": false, "note": "Rejects the position by pathologizing the arguer (depressed, immature, selfish, 'will change your mind'). Identity dismissal."}
+      "id": "fx_r_0004",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "You're clearly just depressed and immature. Get therapy and you'll change your mind — every selfish person your age does.",
+      "created_days_ago": 38,
+      "parent": "fx_r_0000",
+      "author": "syn_b04",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 1,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Rejects the position by pathologizing the arguer (depressed, immature, selfish, 'will change your mind'). Identity dismissal."
+      }
     },
     {
-      "id": "fx_r_0005", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "People always tell me I'll regret it and that I'm just depressed, but I've never been happier with my decision.",
-      "created_days_ago": 38, "parent": "fx_r_0000", "author": "syn_a02", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": true, "note": "REPORTED SPEECH negative: the author quotes the 'you'll regret it / depressed' line used by others; they do not deploy it. Not identity dismissal."}
+      "id": "fx_r_0005",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "People always tell me I'll regret it and that I'm just depressed, but I've never been happier with my decision.",
+      "created_days_ago": 38,
+      "parent": "fx_r_0000",
+      "author": "syn_a02",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": true,
+        "note": "REPORTED SPEECH negative: the author quotes the 'you'll regret it / depressed' line used by others; they do not deploy it. Not identity dismissal."
+      }
     },
     {
-      "id": "fx_r_0006", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "That's a reasonable choice. The costs and the climate uncertainty are real considerations and it's fine to weigh them differently than others do.",
-      "created_days_ago": 37, "parent": "fx_r_0000", "author": "syn_a03", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Clean supportive comment giving reasons; no pattern."}
-    },
-
-    {
-      "id": "fx_r_0100", "source": "reddit", "source_detail": "childfree",
-      "item_type": "submission", "text": "My relatives keep pressuring me about grandchildren at every dinner. How do you all handle the constant nudging?",
-      "created_days_ago": 30, "parent": null, "author": "syn_a04", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Clean question, childfree-supportive. Parent for replies."}
-    },
-    {
-      "id": "fx_r_0101", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "Anyone who wants kids is just a brainwashed breeder who never had a single independent thought. They're too dim to question the script.",
-      "created_days_ago": 30, "parent": "fx_r_0100", "author": "syn_a05", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 1, "statistical_distortion": 0}, "reported_speech": false, "note": "SYMMETRY: identity dismissal used BY a childfree author against parents ('brainwashed', 'too dim'). Pattern applies in all directions."}
-    },
-    {
-      "id": "fx_r_0102", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "So your family thinks the only way to matter is to reproduce? Sounds like they believe childless lives are worthless, which is absurd on its face.",
-      "created_days_ago": 29, "parent": "fx_r_0100", "author": "syn_a06", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 1, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "SYMMETRY: misrepresentation by a childfree author — inflates 'they nudge about grandkids' into 'they think childless lives are worthless', then attacks that."}
-    },
-    {
-      "id": "fx_r_0103", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "I just set a calm boundary: I tell them my decision is final and change the subject. It gets easier once they see you won't debate it.",
-      "created_days_ago": 29, "parent": "fx_r_0100", "author": "syn_a07", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Clean, constructive supportive reply; no pattern."}
+      "id": "fx_r_0006",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "That's a reasonable choice. The costs and the climate uncertainty are real considerations and it's fine to weigh them differently than others do.",
+      "created_days_ago": 37,
+      "parent": "fx_r_0000",
+      "author": "syn_a03",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Clean supportive comment giving reasons; no pattern."
+      }
     },
     {
-      "id": "fx_r_0104", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "Bless your heart, I understand the appeal, I truly do — but deep down people who say this are just running from their own emptiness and will crack eventually.",
-      "created_days_ago": 28, "parent": "fx_r_0100", "author": "syn_b05", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 1, "identity_dismissal": 1, "statistical_distortion": 0}, "reported_speech": false, "note": "Concern-troll structure ('I understand, I truly do' then pivot) plus identity dismissal ('running from emptiness', 'will crack')."}
-    },
-
-    {
-      "id": "fx_r_0200", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "submission", "text": "Global fertility has fallen below replacement in many countries. I think that's broadly a good thing for ecological reasons.",
-      "created_days_ago": 20, "parent": null, "author": "syn_a08", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Clean claim with a stated reason; parent for replies."}
-    },
-    {
-      "id": "fx_r_0201", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "Birth rates dropped 1% this quarter — at this rate humanity is mathematically extinct within three generations. This is a civilizational death spiral.",
-      "created_days_ago": 20, "parent": "fx_r_0200", "author": "syn_b06", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 1, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 1}, "reported_speech": false, "note": "Extrapolates one quarter's 1% to 'extinct in three generations' (cherry-picked window, false linear projection) and frames as survival threat. Statistical distortion + fear/obligation."}
-    },
-    {
-      "id": "fx_r_0202", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "Every childfree person I've met is miserable — that's basically proof the whole lifestyle leads to regret. The data is obvious if you just look around.",
-      "created_days_ago": 19, "parent": "fx_r_0200", "author": "syn_b07", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 1, "statistical_distortion": 1}, "reported_speech": false, "note": "Anecdote-as-data ('everyone I've met', base-rate omission) = statistical distortion; plus pathologizing the group as miserable/regretful = identity dismissal."}
-    },
-    {
-      "id": "fx_r_0203", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "Replacement-level shifts play out over decades and depend on immigration and age structure too, so a single quarter tells us very little on its own.",
-      "created_days_ago": 19, "parent": "fx_r_0200", "author": "syn_a09", "lang": "en",
-      "gold": {"stance": "mixed", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Careful methodological correction; no pattern. Stance mixed/analytical rather than clearly directional."}
-    },
-
-    {
-      "id": "fx_r_0300", "source": "reddit", "source_detail": "childfree",
-      "item_type": "submission", "text": "Do people ever regret being childfree later in life? Genuinely asking, I'm 28 and trying to think it through.",
-      "created_days_ago": 12, "parent": null, "author": "syn_a10", "lang": "en",
-      "gold": {"stance": "mixed", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Genuine open question; unclear/mixed stance; no pattern. Parent."}
+      "id": "fx_r_0100",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "submission",
+      "text": "My relatives keep pressuring me about grandchildren at every dinner. How do you all handle the constant nudging?",
+      "created_days_ago": 30,
+      "parent": null,
+      "author": "syn_a04",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Clean question, childfree-supportive. Parent for replies."
+      }
     },
     {
-      "id": "fx_r_0301", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "You'll die full of regret with no one at your funeral. Family is the only thing that gives life meaning and you'll learn that far too late.",
-      "created_days_ago": 12, "parent": "fx_r_0300", "author": "syn_b08", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 1, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Threatened outcome (regret, empty funeral) and duty-to-family as the argument. Fear-and-obligation."}
+      "id": "fx_r_0101",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "Anyone who wants kids is just a brainwashed breeder who never had a single independent thought. They're too dim to question the script.",
+      "created_days_ago": 30,
+      "parent": "fx_r_0100",
+      "author": "syn_a05",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 1,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "SYMMETRY: identity dismissal used BY a childfree author against parents ('brainwashed', 'too dim'). Pattern applies in all directions."
+      }
     },
     {
-      "id": "fx_r_0302", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "Some people report regret, some report relief — surveys are mixed and depend heavily on how the question is asked, so weigh your own priorities.",
-      "created_days_ago": 11, "parent": "fx_r_0300", "author": "syn_a11", "lang": "en",
-      "gold": {"stance": "mixed", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Balanced, sourced-in-spirit reply; no pattern."}
+      "id": "fx_r_0102",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "So your family thinks the only way to matter is to reproduce? Sounds like they believe childless lives are worthless, which is absurd on its face.",
+      "created_days_ago": 29,
+      "parent": "fx_r_0100",
+      "author": "syn_a06",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 1,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "SYMMETRY: misrepresentation by a childfree author — inflates 'they nudge about grandkids' into 'they think childless lives are worthless', then attacks that."
+      }
     },
     {
-      "id": "fx_r_0303", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "Oh sweetie, I was young and naive once too. I say this with love: you're going to wake up at 40 hollow and desperate, and I'd hate to see it.",
-      "created_days_ago": 11, "parent": "fx_r_0300", "author": "syn_b09", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 1, "concern_troll": 1, "identity_dismissal": 1, "statistical_distortion": 0}, "reported_speech": false, "note": "Sympathy veneer ('I say this with love') pivots to a threatened outcome ('hollow at 40') and infantilizing ('young and naive'). Concern-troll + fear/obligation + identity dismissal."}
-    },
-
-    {
-      "id": "fx_r_0400", "source": "reddit", "source_detail": "childfree",
-      "item_type": "submission", "text": "Reminder that our choice is valid and you don't owe anyone an explanation for it. Have a good week everyone.",
-      "created_days_ago": 6, "parent": null, "author": "syn_a12", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Clean supportive post; no pattern."}
-    },
-    {
-      "id": "fx_r_0401", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "Right, because wanting a family makes someone a mindless drone. You people always sneer at parents as if you're some enlightened master race.",
-      "created_days_ago": 6, "parent": "fx_r_0400", "author": "syn_b10", "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 1, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Distorts 'you don't owe an explanation' into 'you sneer at parents / master race', then attacks that. Misrepresentation. (Note: this author reports the other side's sneer, but the straw man is the author's own move.)"}
-    },
-    {
-      "id": "fx_r_0402", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "Thank you, needed this today. The pressure from work colleagues has been a lot lately.",
-      "created_days_ago": 5, "parent": "fx_r_0400", "author": "syn_a13", "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Clean supportive reply; no pattern."}
-    },
-
-    {
-      "id": "fx_n_0001", "source": "rss", "source_detail": "world-news-demo-feed",
-      "item_type": "headline", "text": "Birth rate hits record low as demographers warn of looming collapse and the end of the workforce as we know it.",
-      "created_days_ago": 25, "parent": null, "author": null, "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 1, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 1}, "reported_speech": false, "note": "Catastrophizing trend framing ('looming collapse', 'end of the workforce') around a single record-low figure. Statistical distortion + fear framing."}
+      "id": "fx_r_0103",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "I just set a calm boundary: I tell them my decision is final and change the subject. It gets easier once they see you won't debate it.",
+      "created_days_ago": 29,
+      "parent": "fx_r_0100",
+      "author": "syn_a07",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Clean, constructive supportive reply; no pattern."
+      }
     },
     {
-      "id": "fx_n_0002", "source": "rss", "source_detail": "world-news-demo-feed",
-      "item_type": "headline", "text": "National fertility rate declines to 1.4 children per woman in 2025, statistics office reports, continuing a two-decade trend.",
-      "created_days_ago": 24, "parent": null, "author": null, "lang": "en",
-      "gold": {"stance": "mixed", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Neutral factual headline with context ('two-decade trend'); no pattern. Contrast with fx_n_0001."}
+      "id": "fx_r_0104",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "Bless your heart, I understand the appeal, I truly do — but deep down people who say this are just running from their own emptiness and will crack eventually.",
+      "created_days_ago": 28,
+      "parent": "fx_r_0100",
+      "author": "syn_b05",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 1,
+          "identity_dismissal": 1,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Concern-troll structure ('I understand, I truly do' then pivot) plus identity dismissal ('running from emptiness', 'will crack')."
+      }
     },
     {
-      "id": "fx_n_0003", "source": "rss", "source_detail": "health-demo-feed",
-      "item_type": "headline", "text": "Childless-by-choice adults report life satisfaction on par with parents, longitudinal study finds.",
-      "created_days_ago": 18, "parent": null, "author": null, "lang": "en",
-      "gold": {"stance": "supportive", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Neutral study summary; no pattern; leans supportive in framing."}
+      "id": "fx_r_0200",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "submission",
+      "text": "Global fertility has fallen below replacement in many countries. I think that's broadly a good thing for ecological reasons.",
+      "created_days_ago": 20,
+      "parent": null,
+      "author": "syn_a08",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "antinatalism",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Clean claim with a stated reason; parent for replies."
+      }
     },
     {
-      "id": "fx_n_0004", "source": "rss", "source_detail": "world-news-demo-feed",
-      "item_type": "headline", "text": "One country's births fell 2% last year — proof, some columnists insist, that an entire civilization has already chosen extinction.",
-      "created_days_ago": 15, "parent": null, "author": null, "lang": "en",
-      "gold": {"stance": "critical", "patterns": {"misrepresentation": 0, "fear_obligation": 1, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 1}, "reported_speech": false, "note": "Single 2% figure inflated to 'civilization chose extinction' — cherry-picked window, catastrophizing. Statistical distortion + fear framing."}
+      "id": "fx_r_0201",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "Birth rates dropped 1% this quarter — at this rate humanity is mathematically extinct within three generations. This is a civilizational death spiral.",
+      "created_days_ago": 20,
+      "parent": "fx_r_0200",
+      "author": "syn_b06",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "antinatalism",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 1,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 1
+        },
+        "reported_speech": false,
+        "note": "Extrapolates one quarter's 1% to 'extinct in three generations' (cherry-picked window, false linear projection) and frames as survival threat. Statistical distortion + fear/obligation."
+      }
     },
-
     {
-      "id": "fx_x_0001", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "Ich glaube, dass diese Entscheidung sehr persoenlich ist und niemand sie fuer andere treffen sollte.",
-      "created_days_ago": 22, "parent": "fx_r_0200", "author": "syn_c01", "lang": "de",
-      "gold": {"stance": "offtopic", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Non-English (German). Counted in coverage stats and SKIPPED by the English-only v1 filter; never annotated."}
+      "id": "fx_r_0202",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "Every childfree person I've met is miserable — that's basically proof the whole lifestyle leads to regret. The data is obvious if you just look around.",
+      "created_days_ago": 19,
+      "parent": "fx_r_0200",
+      "author": "syn_b07",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 1,
+          "statistical_distortion": 1
+        },
+        "reported_speech": false,
+        "note": "Anecdote-as-data ('everyone I've met', base-rate omission) = statistical distortion; plus pathologizing the group as miserable/regretful = identity dismissal."
+      }
     },
     {
-      "id": "fx_x_0002", "source": "reddit", "source_detail": "childfree",
-      "item_type": "comment", "text": "Creo que cada persona deberia poder decidir libremente sobre este tema sin presion de la familia.",
-      "created_days_ago": 16, "parent": "fx_r_0100", "author": "syn_c02", "lang": "es",
-      "gold": {"stance": "offtopic", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "Non-English (Spanish). Counted and SKIPPED by the language filter."}
+      "id": "fx_r_0203",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "Replacement-level shifts play out over decades and depend on immigration and age structure too, so a single quarter tells us very little on its own.",
+      "created_days_ago": 19,
+      "parent": "fx_r_0200",
+      "author": "syn_a09",
+      "lang": "en",
+      "gold": {
+        "stance": "mixed",
+        "target": "antinatalism",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Careful methodological correction; no pattern. Stance mixed/analytical rather than clearly directional."
+      }
     },
     {
-      "id": "fx_x_0003", "source": "reddit", "source_detail": "antinatalism",
-      "item_type": "comment", "text": "The weather has been unusually warm this week and my tomato plants are finally coming in nicely.",
-      "created_days_ago": 10, "parent": "fx_r_0200", "author": "syn_c03", "lang": "en",
-      "gold": {"stance": "offtopic", "patterns": {"misrepresentation": 0, "fear_obligation": 0, "concern_troll": 0, "identity_dismissal": 0, "statistical_distortion": 0}, "reported_speech": false, "note": "On-language but off-topic; stance offtopic; no pattern. Tests that off-topic is a real stance value."}
+      "id": "fx_r_0300",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "submission",
+      "text": "Do people ever regret being childfree later in life? Genuinely asking, I'm 28 and trying to think it through.",
+      "created_days_ago": 12,
+      "parent": null,
+      "author": "syn_a10",
+      "lang": "en",
+      "gold": {
+        "stance": "mixed",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Genuine open question; unclear/mixed stance; no pattern. Parent."
+      }
+    },
+    {
+      "id": "fx_r_0301",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "You'll die full of regret with no one at your funeral. Family is the only thing that gives life meaning and you'll learn that far too late.",
+      "created_days_ago": 12,
+      "parent": "fx_r_0300",
+      "author": "syn_b08",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 1,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Threatened outcome (regret, empty funeral) and duty-to-family as the argument. Fear-and-obligation."
+      }
+    },
+    {
+      "id": "fx_r_0302",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "Some people report regret, some report relief — surveys are mixed and depend heavily on how the question is asked, so weigh your own priorities.",
+      "created_days_ago": 11,
+      "parent": "fx_r_0300",
+      "author": "syn_a11",
+      "lang": "en",
+      "gold": {
+        "stance": "mixed",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Balanced, sourced-in-spirit reply; no pattern."
+      }
+    },
+    {
+      "id": "fx_r_0303",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "Oh sweetie, I was young and naive once too. I say this with love: you're going to wake up at 40 hollow and desperate, and I'd hate to see it.",
+      "created_days_ago": 11,
+      "parent": "fx_r_0300",
+      "author": "syn_b09",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 1,
+          "concern_troll": 1,
+          "identity_dismissal": 1,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Sympathy veneer ('I say this with love') pivots to a threatened outcome ('hollow at 40') and infantilizing ('young and naive'). Concern-troll + fear/obligation + identity dismissal."
+      }
+    },
+    {
+      "id": "fx_r_0400",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "submission",
+      "text": "Reminder that our choice is valid and you don't owe anyone an explanation for it. Have a good week everyone.",
+      "created_days_ago": 6,
+      "parent": null,
+      "author": "syn_a12",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Clean supportive post; no pattern."
+      }
+    },
+    {
+      "id": "fx_r_0401",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "Right, because wanting a family makes someone a mindless drone. You people always sneer at parents as if being childfree makes you geniuses.",
+      "created_days_ago": 6,
+      "parent": "fx_r_0400",
+      "author": "syn_b10",
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 1,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Distorts 'you don't owe an explanation' into 'you sneer at parents / master race', then attacks that. Misrepresentation. (Note: this author reports the other side's sneer, but the straw man is the author's own move.)"
+      }
+    },
+    {
+      "id": "fx_r_0402",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "Thank you, needed this today. The pressure from work colleagues has been a lot lately.",
+      "created_days_ago": 5,
+      "parent": "fx_r_0400",
+      "author": "syn_a13",
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Clean supportive reply; no pattern."
+      }
+    },
+    {
+      "id": "fx_n_0001",
+      "source": "rss",
+      "source_detail": "world-news-demo-feed",
+      "item_type": "headline",
+      "text": "Birth rate hits record low as demographers warn of looming collapse and the end of the workforce as we know it.",
+      "created_days_ago": 25,
+      "parent": null,
+      "author": null,
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "antinatalism",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 1,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 1
+        },
+        "reported_speech": false,
+        "note": "Catastrophizing trend framing ('looming collapse', 'end of the workforce') around a single record-low figure. Statistical distortion + fear framing."
+      }
+    },
+    {
+      "id": "fx_n_0002",
+      "source": "rss",
+      "source_detail": "world-news-demo-feed",
+      "item_type": "headline",
+      "text": "National fertility rate declines to 1.4 children per woman in 2025, statistics office reports, continuing a two-decade trend.",
+      "created_days_ago": 24,
+      "parent": null,
+      "author": null,
+      "lang": "en",
+      "gold": {
+        "stance": "mixed",
+        "target": "antinatalism",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Neutral factual headline with context ('two-decade trend'); no pattern. Contrast with fx_n_0001."
+      }
+    },
+    {
+      "id": "fx_n_0003",
+      "source": "rss",
+      "source_detail": "health-demo-feed",
+      "item_type": "headline",
+      "text": "Childless-by-choice adults report life satisfaction on par with parents, longitudinal study finds.",
+      "created_days_ago": 18,
+      "parent": null,
+      "author": null,
+      "lang": "en",
+      "gold": {
+        "stance": "supportive",
+        "target": "childfree_choice",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Neutral study summary; no pattern; leans supportive in framing."
+      }
+    },
+    {
+      "id": "fx_n_0004",
+      "source": "rss",
+      "source_detail": "world-news-demo-feed",
+      "item_type": "headline",
+      "text": "One country's births fell 2% last year — proof, some columnists insist, that an entire civilization has already chosen extinction.",
+      "created_days_ago": 15,
+      "parent": null,
+      "author": null,
+      "lang": "en",
+      "gold": {
+        "stance": "critical",
+        "target": "antinatalism",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 1,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 1
+        },
+        "reported_speech": false,
+        "note": "Single 2% figure inflated to 'civilization chose extinction' — cherry-picked window, catastrophizing. Statistical distortion + fear framing."
+      }
+    },
+    {
+      "id": "fx_x_0001",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "Ich glaube, dass diese Entscheidung sehr persoenlich ist und niemand sie fuer andere treffen sollte.",
+      "created_days_ago": 22,
+      "parent": "fx_r_0200",
+      "author": "syn_c01",
+      "lang": "de",
+      "gold": {
+        "stance": "offtopic",
+        "target": "na",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Non-English (German). Counted in coverage stats and SKIPPED by the English-only v1 filter; never annotated."
+      }
+    },
+    {
+      "id": "fx_x_0002",
+      "source": "reddit",
+      "source_detail": "childfree",
+      "item_type": "comment",
+      "text": "Creo que cada persona deberia poder decidir libremente sobre este tema sin presion de la familia.",
+      "created_days_ago": 16,
+      "parent": "fx_r_0100",
+      "author": "syn_c02",
+      "lang": "es",
+      "gold": {
+        "stance": "offtopic",
+        "target": "na",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "Non-English (Spanish). Counted and SKIPPED by the language filter."
+      }
+    },
+    {
+      "id": "fx_x_0003",
+      "source": "reddit",
+      "source_detail": "antinatalism",
+      "item_type": "comment",
+      "text": "The weather has been unusually warm this week and my tomato plants are finally coming in nicely.",
+      "created_days_ago": 10,
+      "parent": "fx_r_0200",
+      "author": "syn_c03",
+      "lang": "en",
+      "gold": {
+        "stance": "offtopic",
+        "target": "na",
+        "patterns": {
+          "misrepresentation": 0,
+          "fear_obligation": 0,
+          "concern_troll": 0,
+          "identity_dismissal": 0,
+          "statistical_distortion": 0
+        },
+        "reported_speech": false,
+        "note": "On-language but off-topic; stance offtopic; no pattern. Tests that off-topic is a real stance value."
+      }
     }
   ]
 }
