@@ -1,0 +1,92 @@
+name: pipeline
+
+# Manual only. The maintainer enables the schedule below after reviewing cost
+# and output quality. No secrets are needed for the default (demo) run.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "demo (synthetic, no secrets) or live (real collection + LLM annotation)"
+        type: choice
+        options: [demo, live]
+        default: demo
+      sample:
+        description: "live only: annotate at most N items (blank = all pending)"
+        type: string
+        default: ""
+  # --- Enable this yourself once you are happy with cost/quality ---
+  # schedule:
+  #   - cron: "0 6 * * 1"   # 06:00 UTC every Monday
+
+permissions:
+  contents: write        # live mode commits updated findings
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+          if [ "${{ inputs.mode }}" = "live" ]; then pip install -r requirements.txt; fi
+
+      - name: Run tests (synthetic fixtures only)
+        run: python -m pytest -q
+
+      - name: Demo pipeline (synthetic, no credentials)
+        if: ${{ inputs.mode == 'demo' }}
+        run: python scripts/run_pipeline.py --demo
+
+      - name: Live pipeline (real data)
+        if: ${{ inputs.mode == 'live' }}
+        env:
+          AUTHOR_HASH_SALT: ${{ secrets.AUTHOR_HASH_SALT }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ secrets.ANTHROPIC_MODEL }}
+        run: |
+          ARGS="--collect --analyze --aggregate --build"
+          if [ -n "${{ inputs.sample }}" ]; then ARGS="$ARGS --sample ${{ inputs.sample }}"; fi
+          python scripts/run_pipeline.py $ARGS
+          python scripts/run_pipeline.py --purge   # enforce 180-day retention each run
+
+      - name: Commit updated findings (live only)
+        if: ${{ inputs.mode == 'live' }}
+        run: |
+          git config user.name "rpo-bot"
+          git config user.email "rpo-bot@users.noreply.github.com"
+          # findings.* are git-ignored for local/demo cleanliness; force-add the
+          # real published aggregates so Pages has them.
+          git add -f site/data/findings.json site/data/findings.csv
+          git commit -m "chore: update published findings [skip ci]" || echo "no changes to commit"
+          git push
+
+      - name: Upload site artifact for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
