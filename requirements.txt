@@ -1,0 +1,18 @@
+# Core pipeline — pinned loosely for reproducibility.
+# The --demo path (fixtures + Layer-1 + aggregate + site build + tests)
+# requires ONLY the standard library plus pytest. Everything below is for
+# live collection / Layer-2 annotation and is optional for the demo.
+
+# Testing (needed for the test suite)
+pytest>=7.4
+
+# Live collection (optional — not needed for --demo)
+praw>=7.7            # Reddit Data API client
+feedparser>=6.0      # News RSS parsing
+langdetect>=1.0.9    # English-only language filter
+
+# Layer-2 annotation (optional — not needed for --demo)
+anthropic>=0.40      # Anthropic API client
+
+# YouTube collector (optional, disabled by default)
+google-api-python-client>=2.100
