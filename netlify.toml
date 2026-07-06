@@ -1,0 +1,6 @@
+[build]
+  command = "pip install -r requirements.txt && python scripts/run_pipeline.py --demo && python site/build_site.py"
+  publish = "site/dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
